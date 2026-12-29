@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2c211b">
+<title>Dreezel Coffee — A Good Cup, A Good Pause</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root{
+  --ink:#2c211b; --espresso:#493126; --cream:#f2eadb; --paper:#fbf7ee;
+  --muted:#817367; --rust:#b85c36; --gold:#d5a44e; --sage:#788477;
+  --line:rgba(44,33,27,.18); --shadow:0 18px 50px rgba(38,26,18,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.site-shell{overflow:hidden}
+.topbar{background:var(--ink);color:var(--cream);padding:12px 6vw;display:flex;justify-content:space-between;align-items:center;font:11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.topbar span:last-child{color:#d8b36f}
+header{padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 21px "Playfair Display",serif;position:relative}
+.brand-mark:after{content:"";position:absolute;inset:5px;border:1px dashed var(--rust);border-radius:50%}
+.brand-name{font:700 19px "Playfair Display",serif;letter-spacing:.04em}
+.brand-sub{font:9px "DM Mono",monospace;letter-spacing:.2em;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:30px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+nav a{padding:8px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--rust)}
+.nav-cta{background:var(--rust);color:#fff8eb;padding:12px 17px;border-radius:2px}
+.hero{padding:76px 6vw 66px;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;position:relative}
+.eyebrow{font:11px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--rust)}
+h1{font:600 clamp(48px,7vw,92px)/.98 "Playfair Display",Georgia,serif;letter-spacing:-.055em;margin:22px 0}
+h1 em{color:var(--rust);font-weight:500}
+.hero-copy{max-width:500px;color:#6f6257;font-size:15px;line-height:1.85}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--rust);border-color:var(--rust);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--ink)}
+.hero-note{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;margin-top:28px}
+.hero-art{min-height:440px;position:relative;display:grid;place-items:center}
+.sun-disc{position:absolute;width:min(32vw,350px);height:min(32vw,350px);background:var(--gold);border-radius:50%;right:9%;top:4%;opacity:.9}
+.hero-card{position:relative;width:min(82%,440px);height:380px;background:#344b48;box-shadow:var(--shadow);transform:rotate(3deg);padding:18px;color:#f5ead7;overflow:hidden}
+.hero-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(245,234,215,.55)}
+.hero-card-inner{height:100%;border:1px dashed rgba(245,234,215,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.cup-illustration{font-size:105px;line-height:1;filter:grayscale(1);opacity:.9}
+.hero-card small{font:10px "DM Mono",monospace;letter-spacing:.2em;margin-top:12px}
+.hero-card strong{font:600 34px "Playfair Display",serif;margin-top:10px}
+.hero-stamp{position:absolute;bottom:0;right:0;background:var(--rust);color:#fff3dd;width:106px;height:106px;border-radius:50%;display:grid;place-items:center;text-align:center;font:10px/1.4 "DM Mono",monospace;transform:rotate(-12deg);border:5px double #f3d6aa}
+.ticker{background:var(--rust);color:#fff2db;padding:13px 0;overflow:hidden;white-space:nowrap;font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.ticker-track{display:inline-block;animation:marquee 30s linear infinite}
+.ticker span{margin:0 25px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:82px 6vw}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+.section-kicker{font:10px "DM Mono",monospace;color:var(--rust);letter-spacing:.18em;text-transform:uppercase}
+h2{font:600 clamp(36px,5vw,58px)/1.05 "Playfair Display",serif;letter-spacing:-.04em;margin:10px 0 0}
+.section-intro{max-width:350px;color:var(--muted);font-size:13px;line-height:1.7}
+.menu-section{background:var(--paper)}
+.menu-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 25px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;font:10px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.filter.active,.filter:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search-wrap{position:relative;min-width:220px}
+.search-wrap input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:11px 4px;color:var(--ink);outline:none;font-size:12px}
+.search-wrap input:focus{border-color:var(--rust)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.menu-card{background:#f5efe3;border:1px solid var(--line);padding:23px 24px 20px;position:relative;transition:.2s}
+.menu-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(44,33,27,.08)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.card-top h3{font:600 22px "Playfair Display",serif;margin:0}
+.card-index{font:10px "DM Mono",monospace;color:var(--rust)}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(44,33,27,.14);align-items:center}
+.menu-item:last-child{border-bottom:0}
+.item-name{font-size:13px;font-weight:600}
+.item-note{font-size:10px;color:var(--muted);margin-top:3px}
+.prices{display:flex;gap:13px;text-align:right;font:11px "DM Mono",monospace;white-space:nowrap}
+.price-col{display:flex;flex-direction:column;gap:3px}
+.price-label{font-size:8px;color:var(--muted);letter-spacing:.08em}
+.price-val{font-weight:500}
+.price-val.na{color:#aaa}
+.menu-card.wide{grid-column:1/-1}
+.manual-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.method-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.method{padding:18px 10px;text-align:center;border:1px solid var(--line);background:#f5efe3}
+.method-icon{font-size:25px;color:var(--rust);display:block;margin-bottom:9px}
+.method-name{font:12px "DM Mono",monospace}
+.bean-box{background:var(--ink);color:var(--cream);padding:28px}
+.bean-box h3{font:600 26px "Playfair Display",serif;margin:0 0 20px}
+.bean-row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.17);padding:12px 0;font-size:13px}
+.bean-row:last-child{border:0}
+.bean-price{font:12px "DM Mono",monospace;color:#e0b765}
+.addons{margin-top:18px;background:#e6bd70;color:var(--ink);padding:24px 27px}
+.addons h3{font:600 22px "Playfair Display",serif;margin:0 0 12px}
+.addon-row{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:1px solid rgba(44,33,27,.15)}
+.addon-row:last-child{border:0}
+.no-results{display:none;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1;border:1px dashed var(--line)}
+.note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:18px}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center}
+.story-art{background:var(--sage);min-height:330px;position:relative;display:grid;place-items:center;color:#f8efdf}
+.story-art:before{content:"";position:absolute;inset:16px;border:1px solid rgba(248,239,223,.5)}
+.story-art .big-type{font:600 clamp(40px,6vw,72px)/.9 "Playfair Display",serif;text-align:center;position:relative;z-index:1}
+.story-art .small-type{position:absolute;bottom:30px;font:10px "DM Mono",monospace;letter-spacing:.18em}
+.story-copy p{font-size:14px;line-height:1.9;color:var(--muted);max-width:520px}
+.story-copy .signature{font:italic 22px "Playfair Display",serif;color:var(--rust);margin-top:25px}
+footer{background:var(--ink);color:var(--cream);padding:42px 6vw 25px}
+.footer-main{display:flex;justify-content:space-between;gap:30px;align-items:start;padding-bottom:35px}
+.footer-title{font:600 30px "Playfair Display",serif}
+.footer-text{color:#b9aa9a;font-size:12px;line-height:1.7;max-width:320px;margin-top:10px}
+.footer-meta{text-align:right;font:10px/2 "DM Mono",monospace;color:#c6b7a6;letter-spacing:.08em}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.17);padding-top:18px;display:flex;justify-content:space-between;color:#998a7b;font:9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){
+ header{padding:17px 5vw} nav{gap:14px} nav a:not(.nav-cta){display:none}
+ .hero{padding:55px 5vw 45px;grid-template-columns:1fr;gap:10px}
+ .hero-art{min-height:330px}.hero-card{height:290px}.sun-disc{width:250px;height:250px;right:10%;top:0}
+ .section{padding:62px 5vw}.section-head{display:block}.section-intro{margin-top:15px}
+ .menu-grid{grid-template-columns:1fr}.menu-card.wide{grid-column:auto}
+ .manual-layout{grid-template-columns:1fr}.method-list{grid-template-columns:repeat(3,1fr)}
+ .story{grid-template-columns:1fr}.story-art{min-height:260px}
+ .footer-main{display:block}.footer-meta{text-align:left;margin-top:25px}.footer-bottom{gap:15px;flex-wrap:wrap}
+}
+@media(max-width:420px){.prices{gap:7px}.menu-card{padding:18px 15px}.method-list{grid-template-columns:repeat(2,1fr)}.search-wrap{width:100%}}
+</style>
+</head>
+<body>
+<div class="site-shell">
+  <div class="topbar"><span>Good coffee, slow moments</span><span>Bogor · Indonesia</span></div>
+  <header>
+    <a class="brand" href="#home" aria-label="Dreezel Coffee home">
+      <div class="brand-mark">D</div>
+      <div><div class="brand-name">DREEZEL COFFEE</div><div class="brand-sub">BREWED WITH CHARACTER</div></div>
+    </a>
+    <nav>
+      <a href="#menu">Menu</a><a href="#story">Our corner</a><a class="nav-cta" href="#menu">Explore menu ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">A little pause in your day</div>
+        <h1>Stay for the<br><em>good stuff.</em></h1>
+        <p class="hero-copy">Ada cerita di setiap cangkir. Dari espresso yang bold sampai manual brew yang pelan-pelan dinikmati — temukan teman terbaik untuk jeda harimu di Dreezel Coffee.</p>
+        <div class="hero-actions"><a class="btn" href="#menu">Lihat menu <span style="margin-left:12px">↗</span></a><a class="btn btn-outline" href="#story">Tentang Dreezel</a></div>
+        <div class="hero-note">ESPRESSO · MANUAL BREW · GOOD COMPANY</div>
+      </div>
+      <div class="hero-art" aria-label="Retro coffee illustration">
+        <div class="sun-disc"></div>
+        <div class="hero-card"><div class="hero-card-inner"><div class="cup-illustration">☕</div><small>EST. FOR YOUR DAILY RITUAL</small><strong>Take it slow.</strong><small>DREEZEL COFFEE · BOGOR</small></div></div>
+        <div class="hero-stamp">FRESH<br>BREWED<br>DAILY</div>
+      </div>
+    </section>
+
+    <div class="ticker"><div class="ticker-track"><span>GOOD BEANS</span>✳<span>GOOD PEOPLE</span>✳<span>GOOD MOMENTS</span>✳<span>GOOD BEANS</span>✳<span>GOOD PEOPLE</span>✳<span>GOOD MOMENTS</span>✳<span>GOOD BEANS</span>✳<span>GOOD PEOPLE</span>✳</div></div>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-head">
+        <div><div class="section-kicker">01 / Find your cup</div><h2>The drink list.</h2></div>
+        <p class="section-intro">Pilih yang paling cocok dengan mood hari ini. Harga mengikuti daftar menu Dreezel Coffee yang kamu kirim.</p>
+      </div>
+      <div class="menu-tools">
+        <div class="filters" aria-label="Filter menu">
+          <button class="filter active" data-filter="all">All drinks</button>
+          <button class="filter" data-filter="espresso">Espresso</button>
+          <button class="filter" data-filter="noncoffee">Non-coffee</button>
+          <button class="filter" data-filter="coldbrew">Coldbrew</button>
+          <button class="filter" data-filter="manual">Manual brew</button>
+        </div>
+        <label class="search-wrap"><input id="menuSearch" type="search" placeholder="Cari minuman..." aria-label="Cari minuman"></label>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="menu-card" data-category="espresso">
+          <div class="card-top"><h3>Black</h3><span class="card-index">01 / ESPRESSO BASED</span></div>
+          <div class="menu-item" data-name="Espresso"><div><div class="item-name">Espresso</div><div class="item-note">Bold, short & straight to the point</div></div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">10.9</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">14.6</span></div></div></div>
+          <div class="menu-item" data-name="Americano"><div><div class="item-name">Americano</div></div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">18.2</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">21.0</span></div></div></div>
+        </article>
+
+        <article class="menu-card" data-category="espresso">
+          <div class="card-top"><h3>White</h3><span class="card-index">02 / ESPRESSO BASED</span></div>
+          <div class="menu-item" data-name="Piccolo"><div class="item-name">Piccolo</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">16.4</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val na">—</span></div></div></div>
+          <div class="menu-item" data-name="Cappuccino"><div class="item-name">Cappuccino</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">20.0</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">26.4</span></div></div></div>
+          <div class="menu-item" data-name="Cafe Latte"><div class="item-name">Cafe Latte</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">20.0</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">24.6</span></div></div></div>
+          <div class="menu-item" data-name="Magic"><div class="item-name">Magic</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">24.6</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Creme Brulee"><div class="item-name">Creme Brulee</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">21.9</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">26.4</span></div></div></div>
+          <div class="menu-item" data-name="Caramel Macchiato"><div class="item-name">Caramel Macchiato</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">22.8</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Mochaccino"><div class="item-name">Mochaccino</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Dirty Latte"><div class="item-name">Dirty Latte</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val na">—</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Affogato"><div class="item-name">Affogato</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val na">—</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">25.5</span></div></div></div>
+        </article>
+
+        <article class="menu-card" data-category="noncoffee">
+          <div class="card-top"><h3>Chocolate</h3><span class="card-index">03 / NON-COFFEE</span></div>
+          <div class="menu-item" data-name="Nazly"><div class="item-name">Nazly</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Adam Brothers"><div class="item-name">Adam Brothers</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Blitar"><div class="item-name">Blitar</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="West Java"><div class="item-name">West Java</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+        </article>
+
+        <article class="menu-card" data-category="noncoffee">
+          <div class="card-top"><h3>Nut & Tea</h3><span class="card-index">04 / NON-COFFEE</span></div>
+          <div class="menu-item" data-name="Hazelnut"><div class="item-name">Hazelnut</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Almond"><div class="item-name">Almond</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Caramel Peanut Butter"><div class="item-name">Caramel Peanut Butter</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Chocolate Hazelnut"><div class="item-name">Chocolate Hazelnut</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">27.3</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">31.9</span></div></div></div>
+          <div class="menu-item" data-name="Chocolate Almond"><div class="item-name">Chocolate Almond</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">27.3</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">31.9</span></div></div></div>
+          <div class="menu-item" data-name="Peanut Butter Choco"><div class="item-name">Peanut Butter Choco</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">27.3</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">31.9</span></div></div></div>
+          <div class="menu-item" data-name="Matcha Latte"><div class="item-name">Matcha Latte</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">23.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Earl Grey Latte"><div class="item-name">Earl Grey Latte</div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">21.9</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">26.4</span></div></div></div>
+          <div class="menu-item" data-name="Selected Tea"><div><div class="item-name">Selected Tea</div><div class="item-note">Ask the barista</div></div><div class="prices"><div class="price-col"><span class="price-label">HOT</span><span class="price-val">13.7</span></div><div class="price-col"><span class="price-label">ICE</span><span class="price-val">18.2</span></div></div></div>
+        </article>
+
+        <article class="menu-card" data-category="coldbrew">
+          <div class="card-top"><h3>Coldbrew</h3><span class="card-index">05 / COLD BREW BASED</span></div>
+          <div class="menu-item" data-name="Coldbrew White"><div class="item-name">Coldbrew White</div><div class="prices"><div class="price-col"><span class="price-label">ICE</span><span class="price-val">22.8</span></div></div></div>
+          <div class="menu-item" data-name="Coldbrew Black"><div class="item-name">Coldbrew Black</div><div class="prices"><div class="price-col"><span class="price-label">ICE</span><span class="price-val">22.8</span></div></div></div>
+        </article>
+
+        <article class="menu-card" data-category="coldbrew">
+          <div class="card-top"><h3>Mocktail</h3><span class="card-index">06 / COLD BREW BASED</span></div>
+          <div class="menu-item" data-name="Baby Blue"><div class="item-name">Baby Blue</div><div class="prices"><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Red Ocean"><div class="item-name">Red Ocean</div><div class="prices"><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Mazagran"><div class="item-name">Mazagran</div><div class="prices"><div class="price-col"><span class="price-label">ICE</span><span class="price-val">27.3</span></div></div></div>
+          <div class="menu-item" data-name="Mont Blanc"><div class="item-name">Mont Blanc</div><div class="prices"><div class="price-col"><span class="price-label">ICE</span><span class="price-val">31.9</span></div></div></div>
+        </article>
+
+        <article class="menu-card wide" data-category="manual">
+          <div class="card-top"><h3>Manual brew</h3><span class="card-index">07 / BREW IT YOUR WAY</span></div>
+          <div class="manual-layout">
+            <div><div class="section-kicker" style="margin:10px 0 14px">Choose your method</div>
+              <div class="method-list">
+                <div class="method"><span class="method-icon">◉</span><span class="method-name">V60</span></div>
+                <div class="method"><span class="method-icon">▽</span><span class="method-name">Kono</span></div>
+                <div class="method"><span class="method-icon">☕</span><span class="method-name">Flat Bottom</span></div>
+                <div class="method"><span class="method-icon">◇</span><span class="method-name">Clever Drip</span></div>
+                <div class="method"><span class="method-icon">≋</span><span class="method-name">Kalita Wave (+1)</span></div>
+                <div class="method"><span class="method-icon">▤</span><span class="method-name">Aeropress</span></div>
+                <div class="method"><span class="method-icon">▥</span><span class="method-name">French Press</span></div>
+                <div class="method"><span class="method-icon">♧</span><span class="method-name">Chemex</span></div>
+              </div>
+            </div>
+            <div class="bean-box"><h3>Bean options</h3>
+              <div class="bean-row"><span>Local Beans</span><span class="bean-price">22.8</span></div>
+              <div class="bean-row"><span>Seasonal Beans</span><span class="bean-price">24.6</span></div>
+              <div class="bean-row"><span>Special Beans</span><span class="bean-price">27.3</span></div>
+              <p style="font-size:11px;line-height:1.7;color:#c8b8a6;margin:18px 0 0">Tanyakan pilihan biji kopi yang tersedia kepada barista.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="no-results" id="noResults">Menu yang kamu cari belum ditemukan.</div>
+
+      <div class="addons">
+        <h3>A little something extra.</h3>
+        <div class="addon-row"><span>Strawberry Milk</span><strong>+0</strong></div>
+        <div class="addon-row"><span>Oat Milk</span><strong>+4.6</strong></div>
+        <div class="addon-row"><span>Extra Shot</span><strong>+6.4</strong></div>
+        <div class="addon-row"><span>Split Milk (for any beverages)</span><strong>+6.4</strong></div>
+        <div class="addon-row"><span>Seasonal Beans</span><strong>+4.5</strong></div>
+        <div class="addon-row"><span>Special Beans</span><strong>+7.3</strong></div>
+      </div>
+      <p class="note">* Angka harga mengikuti penulisan pada foto menu (dalam ribuan rupiah). Mohon cek kembali beberapa harga add-on dan penamaan menu sebelum website dipublikasikan.</p>
+    </section>
+
+    <section class="section" id="story">
+      <div class="story">
+        <div class="story-art"><div class="big-type">Coffee<br>is a<br>ritual.</div><div class="small-type">DREEZEL COFFEE · BOGOR</div></div>
+        <div class="story-copy"><div class="section-kicker">02 / Our corner</div><h2>Make room for<br>the little things.</h2><p>Dreezel Coffee adalah tempat untuk menikmati jeda, berbagi cerita, dan menemukan rasa yang ingin kembali kamu temui. Mulai dari secangkir espresso hingga seduhan manual, setiap pilihan punya caranya sendiri untuk menemani hari.</p><p>Datang untuk kopi. Tinggal sedikit lebih lama untuk suasananya.</p><div class="signature">See you over coffee.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div><div class="footer-title">Dreezel Coffee.</div><div class="footer-text">A good cup can turn an ordinary moment into something worth remembering.</div></div>
+      <div class="footer-meta">BOGOR · INDONESIA<br>ESPRESSO / MANUAL BREW<br>MADE FOR SLOW MOMENTS</div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Dreezel Coffee</span><span>Stay curious. Drink good coffee.</span></div>
+  </footer>
+</div>
+<script>
+const filterButtons = document.querySelectorAll('.filter');
+const cards = document.querySelectorAll('.menu-card');
+const searchInput = document.getElementById('menuSearch');
+const noResults = document.getElementById('noResults');
+let activeFilter = 'all';
+
+function updateMenu(){
+  const query = searchInput.value.trim().toLowerCase();
+  let visibleCards = 0;
+  cards.forEach(card => {
+    const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+    const searchMatch = !query || card.textContent.toLowerCase().includes(query);
+    const show = categoryMatch && searchMatch;
+    card.style.display = show ? '' : 'none';
+    if(show) visibleCards++;
+  });
+  noResults.style.display = visibleCards ? 'none' : 'block';
+}
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  filterButtons.forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  activeFilter = button.dataset.filter;
+  updateMenu();
+}));
+searchInput.addEventListener('input', updateMenu);
+</script>
+</body>
+</html>
